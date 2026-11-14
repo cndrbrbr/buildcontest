@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Buildcontest – Minecraft-Bauwettbewerb im Survival-Modus. Alle Schritte von der Teamwahl bis zur Punktewertung.">
+  <meta name="theme-color" content="#101d22">
+  <title>Buildcontest | Minecraft Spielanleitung</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101d22;--panel:#1b3036;--panel2:#234047;--text:#f2f7f6;--muted:#bad0d0;--lime:#c8f36c;--mint:#78dec1;--line:#446268}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    a{color:var(--lime)}a:hover{color:#fff}a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+    .wrap{width:min(1100px,calc(100% - 36px));margin-inline:auto}
+    header{position:sticky;top:0;z-index:4;background:#101d22ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px;flex-wrap:wrap;padding:12px 0}
+    .brand{font-weight:900;letter-spacing:.03em;font-size:1.1rem;color:#fff;text-decoration:none}.brand span{color:var(--lime)}
+    .links{display:flex;gap:18px;flex-wrap:wrap}.links a{text-decoration:none;color:var(--muted);font-size:.91rem}.links a:hover{color:var(--lime)}
+    .hero{padding:64px 0 48px;background:radial-gradient(circle at 85% 10%,#2a5c5366,transparent 43%)}
+    .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:40px}
+    .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;color:var(--mint);font-weight:800}
+    h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.04;letter-spacing:-.045em;margin:15px 0 22px}
+    h1 strong{color:var(--lime)}.lead{font-size:1.13rem;color:var(--muted);max-width:60ch}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+    .btn{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--lime);color:#102018;text-decoration:none;font-weight:800}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .hero img{width:100%;display:block;object-fit:cover;max-height:440px;border-radius:20px;border:1px solid var(--line);box-shadow:0 18px 60px #0008}
+    main section{padding:36px 0;scroll-margin-top:94px}h2{font-size:clamp(1.7rem,3.5vw,2.6rem);line-height:1.2;margin:0 0 16px}h3{margin:12px 0 6px;font-size:1.16rem}p{margin:10px 0 18px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:16px}
+    .card p:last-child{margin-bottom:0}.num{font-weight:900;color:var(--lime);font-size:1.65rem}
+    .callout{padding:19px 23px;border-left:4px solid var(--lime);background:var(--panel);border-radius:0 12px 12px 0}
+    .callout p:last-child{margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two>*{min-width:0}
+    code{padding:2px 6px;border-radius:5px;background:#30494e;color:#dcffae;overflow-wrap:anywhere}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:13px 17px;border-bottom:1px solid var(--line)}th{background:var(--panel2);color:#fff}tbody tr:nth-child(even){background:#1b303688}tbody tr:last-child td{border-bottom:0}
+    .tag{display:inline-block;padding:3px 10px;border-radius:20px;background:#32544b;color:var(--lime);font-weight:800;font-size:.78rem}
+    details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:9px 0;padding:12px 18px}summary{cursor:pointer;font-weight:750}details p{margin:10px 0 5px}
+    footer{margin-top:35px;padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+    @media(max-width:800px){.hero-grid,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.hero{padding-top:38px}.hero img{max-height:350px}}
+    @media(max-width:530px){.grid{grid-template-columns:1fr}.links{gap:12px}.links a{font-size:.85rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Hauptnavigation">
+  <a class="brand" href="#start">⛏ <span>BUILD</span>CONTEST</a>
+  <div class="links"><a href="#ablauf">Ablauf</a><a href="#teams">Teams</a><a href="#bauen">Bauen</a><a href="#punkte">Punkte</a><a href="#faq">FAQ</a></div>
+</nav></header>
+<div class="hero" id="start"><div class="wrap hero-grid">
+  <div><span class="eyebrow">Minecraft · Survival · Team-Bauwettbewerb</span><h1>Farmen.<br>Bauen.<br><strong>Gewinnen.</strong></h1>
+    <p class="lead">Im Buildcontest sammelt ihr gemeinsam Rohstoffe, baut auf eurem eigenen Bauplatz und holt mit clever verbauten Blöcken die meisten Punkte.</p>
+    <div class="actions"><a class="btn" href="#ablauf">So funktioniert’s ↓</a><a class="btn secondary" href="PLAYER_GUIDE.md">Vollständige Anleitung</a></div>
+    <span class="tag">Für Spielerinnen und Spieler</span>
+  </div>
+  <img src="Buildcontest.png" alt="Buildcontest – Minecraft-Bauwettbewerb" loading="eager">
+</div></div>
+<main class="wrap">
+<section id="ablauf"><p class="eyebrow">Der Spielablauf</p><h2>In sechs Schritten zum Sieg</h2>
+  <div class="grid">
+    <article class="card"><div class="num">01</div><h3>Contest auswählen</h3><p>In der Eingangswelt kannst du je nach Server-Einstellung einen Start-Stein mit <code>2x1</code>, <code>2x2</code>, <code>2x4</code> oder <code>2xn</code> anklicken.</p></article>
+    <article class="card"><div class="num">02</div><h3>Team finden</h3><p>Wähle Rot oder Blau mit dem Wolle-Ball, tritt per Kommando bei oder lass dich automatisch zuweisen – abhängig vom Modus.</p></article>
+    <article class="card"><div class="num">03</div><h3>Abstimmen</h3><p>Ihr entscheidet über PvP und die Spielzeit. Danach geht’s zusammen in die Survival-Welt.</p></article>
+    <article class="card"><div class="num">04</div><h3>Material farmen</h3><p>Erkundet die gemeinsame Welt, sammelt Ressourcen und bringt sie ohne Teleport-Abkürzungen zurück.</p></article>
+    <article class="card"><div class="num">05</div><h3>Zusammen bauen</h3><p>Platziert zusammenhängende Blöcke auf eurem geschützten Grundstück. Unterschiedliche Materialien geben unterschiedlich viele Punkte.</p></article>
+    <article class="card"><div class="num">06</div><h3>Gewinner feiern</h3><p>Bei Ablauf der Zeit endet der Wettbewerb automatisch. Die Mannschaft mit dem höchsten Punktestand gewinnt.</p></article>
+  </div>
+</section>
+<section id="teams"><p class="eyebrow">Lobby &amp; Vorbereitung</p><h2>So kommst du ins Spiel</h2>
+  <div class="two">
+    <div class="card"><h3>Automatischer Modus</h3><p>In der Eingangswelt wählst du dein Team per rotem oder blauem Wolle-Ball. Bei <code>2x1</code> wird zufällig zugeteilt; bei <code>2xn</code> werden anwesende Spieler automatisch verteilt. Sobald die Teams im jeweiligen Modus bereit sind, startet der Contest.</p></div>
+    <div class="card"><h3>Manueller Modus</h3><p>Mit <code>/bc join &lt;gruppennummer&gt;</code> trittst du einer freien Gruppe bei. Alternativ weist der Admin die Teams zu. Die genaue Methode hängt von der Serverkonfiguration ab.</p></div>
+  </div>
+  <p class="callout"><strong>Fairer Start:</strong> Dein bisheriges Inventar wird beim Eintritt gesichert und geleert; du beginnst mit voller Gesundheit. Nach dem Contest erhältst du dein vorheriges Inventar zurück. Zu Beginn gibt es einen einmaligen Teleport in die Nähe eures Team-Beacons – danach ist normale Survival-Fortbewegung angesagt.</p>
+</section>
+<section id="abstimmung"><p class="eyebrow">Vor dem Start</p><h2>Ihr bestimmt die Regeln mit</h2>
+  <div class="two">
+    <div class="card"><h3>⚔ PvP</h3><p>Stimmt über Angriffe zwischen gegnerischen Teams ab: <code>/bc vote pvp ja</code> oder <code>/bc vote pvp nein</code>. Bei Gleichstand bleibt PvP deaktiviert. Teammitglieder können sich nicht gegenseitig verletzen.</p></div>
+    <div class="card"><h3>⏱ Spieldauer</h3><p>Wählt 15, 30, 45 oder 60 Minuten mit <code>/bc vote zeit 15|30|45|60</code>. Bei Gleichstand zählt die kürzere Option, ohne Stimmen sind es 30 Minuten.</p></div>
+  </div>
+  <p>Die Abstimmung dauert maximal 60 Sekunden und endet früher, wenn alle vollständig abgestimmt haben.</p>
+</section>
+<section id="bauen"><p class="eyebrow">Das Wichtigste</p><h2>Nur verbundene Blöcke bringen Punkte</h2>
+  <div class="grid">
+    <article class="card"><h3>🏗 Dein Bauplatz</h3><p>Jedes Team hat eine eigene geschützte Fläche. Ein Beacon markiert die Nähe des Bauplatzes. Die Höhe ist innerhalb der normalen Weltgrenzen nicht zusätzlich begrenzt.</p></article>
+    <article class="card"><h3>🔗 Verbunden bauen</h3><p>Wertbare Blöcke müssen über andere feste Blöcke mit dem Fundament verbunden sein. Frei schwebende Teile zählen erst, wenn sie verbunden werden.</p></article>
+    <article class="card"><h3>🧱 Punkte erhalten</h3><p>Wenn du einen gewerteten Block abbaust, verschwinden seine Punkte. Trennst du die Verbindung einer ganzen Konstruktion, verliert auch diese vorübergehend ihre Wertung.</p></article>
+  </div>
+  <p class="callout"><strong>Schutz:</strong> Gegner können auf deinem Bauplatz nicht bauen oder abbauen. Feuer und Explosionen sollen Bauplätze ebenfalls nicht beschädigen. In der gemeinsamen Survival-Welt außerhalb der Bauplätze gibt es keine Baupunkte.</p>
+</section>
+<section id="punkte"><p class="eyebrow">Wertung</p><h2>Beispielhafte Block-Punktwerte</h2>
+  <p>Wertvolle Materialien sind mehr wert. Die tatsächlich gültigen Werte stammen aus der Serverkonfiguration. Die folgende Tier-Übersicht ist eine Orientierung aus der Spieleranleitung.</p>
+  <div class="table-wrap"><table><thead><tr><th>Stufe</th><th>Punkte</th><th>Beispiele</th></tr></thead><tbody>
+    <tr><td>T0</td><td>0</td><td>Funktionale Blöcke, Dekoration</td></tr>
+    <tr><td>T1</td><td>1</td><td>Erde, Sand, Stein, Holz, Wolle</td></tr>
+    <tr><td>T2</td><td>3</td><td>Steinziegel, Beton, Glas, Kupferblock</td></tr>
+    <tr><td>T3</td><td>6</td><td>Eisen-, Redstone-, Lapisblock, Prismarine</td></tr>
+    <tr><td>T4</td><td>12</td><td>Gold-, Diamant-, Smaragderz</td></tr>
+    <tr><td>T5</td><td>25</td><td>Diamant-, Smaragdblock</td></tr>
+    <tr><td>T6</td><td>50</td><td>Netherit, Beacon, Conduit, Dragon Egg (gedeckelt)</td></tr>
+  </tbody></table></div>
+  <p><strong>Hinweis:</strong> Die Dokumente im Repository enthalten teilweise unterschiedliche Beispielwerte. Für exakte Spielwerte ist die aktuell eingesetzte <a href="scoreboard-config.yml">scoreboard-config.yml</a> maßgeblich.</p>
+</section>
+<section id="befehle"><p class="eyebrow">Praktisch</p><h2>Die wichtigsten Befehle</h2>
+  <div class="table-wrap"><table><thead><tr><th>Befehl</th><th>Funktion</th></tr></thead><tbody>
+    <tr><td><code>/bc status</code></td><td>Contest-Status, Teams und Restzeit ansehen</td></tr>
+    <tr><td><code>/bc join &lt;nummer&gt;</code></td><td>In einem manuellen Beitrittsmodus einem Team beitreten</td></tr>
+    <tr><td><code>/bc vote pvp ja|nein</code></td><td>Über PvP abstimmen</td></tr>
+    <tr><td><code>/bc vote zeit 15|30|45|60</code></td><td>Über die Dauer abstimmen</td></tr>
+    <tr><td><code>/bc top</code></td><td>Bestenliste der Bauaktivität aufrufen</td></tr>
+  </tbody></table></div>
+</section>
+<section id="faq"><p class="eyebrow">Gut zu wissen</p><h2>Häufige Fragen</h2>
+  <details><summary>Kann ich nach dem Start mein Team wechseln?</summary><p>Normalerweise nicht. In besonderen Fällen kann ein Administrator eine Änderung vornehmen.</p></details>
+  <details><summary>Was passiert, wenn ich sterbe?</summary><p>Es gelten die normalen Minecraft-Regeln. Ohne Bett respawnst du neben dem Team-Beacon, ansonsten am gesetzten Bett. Dein Team und die Baupunkte bleiben bestehen.</p></details>
+  <details><summary>Kann ich mich zum Bauplatz teleportieren?</summary><p>Nein. Nach dem einmaligen Start-Teleport benutzt ihr normale Minecraft-Fortbewegungsmittel.</p></details>
+  <details><summary>Was zeigt das Scoreboard?</summary><p>Die Team-Rangliste und deinen persönlichen Beitrag. So siehst du laufend, welches Team führt.</p></details>
+  <details><summary>Wie endet der Contest?</summary><p>Automatisch nach der gewählten Spielzeit oder vorzeitig durch den Admin. Danach wird der Endstand bekanntgegeben und der Bauplatz eingefroren.</p></details>
+</section>
+<section><div class="card"><h2>Bereit für den Buildcontest?</h2><p>Such dir ein Team, sammle Ressourcen und baut gemeinsam das punktestärkste Werk!</p><a class="btn" href="PLAYER_GUIDE.md">Ausführliche Spielanleitung lesen →</a> <a class="btn secondary" href="https://github.com/cndrbrbr/buildcontest">Zum Projekt auf GitHub</a></div></section>
+</main>
+<footer><div class="wrap">Buildcontest · Minecraft-Spigot/Paper-Plugin · <a href="PLAYER_GUIDE_EN.md" lang="en">English player guide</a> · <a href="rules.md">Regeln und Spezifikation</a><br>Diese Seite beschreibt Spielmechaniken anhand der Projektdokumentation; einzelne Funktionen können je nach Plugin-Version und Serverkonfiguration abweichen.</div></footer>
+</body></html>
