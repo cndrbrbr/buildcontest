@@ -107,7 +107,9 @@ rules.md#punktesystem). Eigene Werte setzen:
    eventuell vorherigen Contest zurück. Das kann je nach Bauplatzgröße/-anzahl einige Sekunden
    dauern.
 
-   - Läuft bereits ein Contest, wird `/bc start` abgelehnt – erst `/bc end` ausführen.
+   - Läuft bereits ein Contest, eine Abstimmung oder eine Teamwahl (Start-Steine), wird `/bc start`
+     abgelehnt – erst `/bc end` ausführen. `/bc end` ohne laufenden Contest bricht nur eine
+     Abstimmung/Teamwahl ab und verkündet den alten Endstand nicht erneut.
    - Existiert noch eine Bauplatz-Welt eines vorherigen (bereits beendeten) Contests, fragt
      `/bc start` einmal nach: `/bc start confirm` erzeugt die neue Welt und löscht die alte damit
      unwiderruflich (siehe rules.md#spielablauf--ende).

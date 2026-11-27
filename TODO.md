@@ -106,6 +106,7 @@
 - [x] Contest-Welt-Gamemode auf Survival und Difficulty auf Normal setzen (Welt bei Erzeugung, Spieler beim Eintritt). (WorldManager#regenerate, EntryTeleportManager, live verifiziert)
 - [x] Inventar beim erstmaligen Contest-Eintritt sichern und leeren; beim Verlassen (Rückkehr in die Eingangswelt) das gesicherte Inventar wiederherstellen (ersetzt, nicht zusammengeführt). (InventoryVaultManager, live verifiziert; seit 1.0.4 persistiert in inventory-vault.yml)
 - [x] Contest-Items duerfen die Contest-Welt nie verlassen: wer bei Contest-Ende offline war (z. B. nach Tod + Logout) und danach rejoint, landete wieder in der Contest-Welt und behielt seine Items. Jetzt: Join nach Contest-Ende bzw. in einen neuen Contest holt in die Eingangswelt, jeder Weltwechsel raus aus der Contest-Welt gibt das alte Inventar zurueck oder leert. (gemeldet 2026-11-27, PlayerConnectionListener#onWorldChange, 1.0.4)
+- [x] Kein zweiter Start, solange Contest, Abstimmung oder Teamwahl laeuft: /bc start lehnt jetzt auch waehrend Abstimmung/Start-Stein-Teamwahl ab; /bc end ohne laufenden Contest bricht nur Abstimmung/Teamwahl ab statt den alten Endstand erneut zu verkuenden und in results.yml anzuhaengen. (gemeldet 2026-11-27, 1.0.4)
 
 **Abnahme:** Ohne Admin online lässt sich per Start-Stein ein 30-minütiger Contest beginnen; der Admin kann per Befehl weiterhin unbegrenzt spielen. Eingangswelt bleibt unveränderlich (Adventure), Contest-Welt ist Survival/Normal, Spieler starten mit leerem und enden mit ihrem alten Inventar. ✅ Vollständig live auf Spigot 26.3 verifiziert.
 

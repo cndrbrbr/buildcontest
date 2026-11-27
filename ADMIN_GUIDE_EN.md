@@ -105,7 +105,9 @@ Every block type has a point value according to a seven-tier system (see the
    them, and resets all scores from a previous contest. Depending on plot size and count this can
    take a few seconds.
 
-   - If a contest is already running, `/bc start` is refused. Run `/bc end` first.
+   - If a contest, a vote or a team selection (start stones) is already running, `/bc start` is
+     refused. Run `/bc end` first. `/bc end` without a running contest only cancels a vote/team
+     selection and does not announce the old result again.
    - If a plot world from a previous (finished) contest still exists, `/bc start` asks once:
      `/bc start confirm` creates the new world and irreversibly deletes the old one.
 
@@ -234,7 +236,7 @@ time (team changes by an admin are explicitly permitted).
 | `/bc setdistance <min> <max>` | Minimum/maximum distance between plots |
 | `/bc setscore <block> <points>` | Point value for a block type (runtime only) |
 | `/bc assign <player> <team>` | Assign a player to a team |
-| `/bc start` | Run the vote, then start a new contest: regenerate the world, create plots, reset scores (refused if a contest is already running) |
+| `/bc start` | Run the vote, then start a new contest: regenerate the world, create plots, reset scores (refused while a contest, vote or team selection is running) |
 | `/bc start confirm` | Like `/bc start`, but with explicit confirmation if an old plot world still exists and should be replaced |
 | `/bc pause` | Stop the timer, freeze the whole contest world for placing/breaking |
 | `/bc resume` | Continue the same contest with the remaining time |

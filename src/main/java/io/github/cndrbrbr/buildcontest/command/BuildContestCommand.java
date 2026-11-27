@@ -341,6 +341,11 @@ public final class BuildContestCommand implements CommandExecutor, TabCompleter 
             sender.sendMessage("§cEin Contest läuft bereits. Erst /bc end ausführen, bevor ein neuer gestartet wird.");
             return true;
         }
+        if (isVoteActive() || automodeManager.isSelectionInProgress()) {
+            sender.sendMessage("§cEs läuft bereits eine Abstimmung oder Teamwahl für einen Contest. "
+                    + "Abbrechen mit /bc end.");
+            return true;
+        }
         if (worldManager.worldExists() && !confirmed) {
             // Gleiche Rueckfrage wie bisher, siehe handleStart.
             return handleStart(sender, false);
@@ -486,6 +491,23 @@ public final class BuildContestCommand implements CommandExecutor, TabCompleter 
      * {@code /bc end} (siehe GameStateManager#setOnTimerEnd).
      */
     public boolean handleEnd(CommandSender sender) {
+        if (!gameStateManager.isRunning()) {
+            // Kein Contest -> nur eine evtl. laufende Abstimmung/Teamwahl
+            // abbrechen. Kein erneutes Bekanntgeben/Archivieren des alten
+            // Endstands (fuehrte zu doppelten Eintraegen in results.yml und
+            // wirkte, als liefe noch ein Contest).
+            boolean cancelled = isVoteActive() || automodeManager.isSelectionInProgress();
+            plugin.getVoteManager().cancel();
+            automodeManager.cancelWaitingPhase();
+            automodeManager.showIdleStatus();
+            teleportAllBackToEntryWorld();
+            if (cancelled) {
+                plugin.getServer().broadcastMessage("§eDer Start des Buildcontests wurde abgebrochen.");
+            } else {
+                sender.sendMessage("§eEs läuft gerade kein Contest.");
+            }
+            return true;
+        }
         plugin.getVoteManager().cancel();
         gameStateManager.end();
         teleportAllBackToEntryWorld();

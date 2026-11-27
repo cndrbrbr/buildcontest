@@ -223,6 +223,11 @@ public final class AutomodeManager implements Listener {
         return players;
     }
 
+    /** Laeuft gerade eine per Start-Stein/automode begonnene Teamwahl (Wartephase)? */
+    public boolean isSelectionInProgress() {
+        return waiting;
+    }
+
     private boolean gameRunningOrSelectionInProgress() {
         return waiting || gameStateManager.isRunning() || command.isVoteActive();
     }
