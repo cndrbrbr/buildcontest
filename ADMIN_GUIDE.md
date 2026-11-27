@@ -198,8 +198,11 @@ läuft und nicht pausiert ist; dauerhaft in `placed-blocks.yml`, minütlich aktu
 - Beim **erstmaligen Eintritt** in einen Contest wird das mitgebrachte Inventar gesichert und
   geleert – jeder beginnt mit leerem Inventar. Bei **Rückkehr** in die Eingangswelt (z. B. nach
   `/bc end`) wird das gesicherte Inventar wiederhergestellt; im Contest gesammelte Gegenstände
-  gehen dabei verloren (ersetzt, nicht zusammengeführt). Wie der Automode-Wartezustand wird dieser
-  Inventar-Tresor **nicht** über einen Serverneustart hinweg persistiert.
+  gehen dabei verloren (ersetzt, nicht zusammengeführt). Das gilt für **jedes** Verlassen der
+  Contest-Welt (Rückteleport, Respawn, Teleport). Wer bei Contest-Ende offline war oder nach einem
+  Neustart des Contests wieder einloggt, wird beim Join in die Eingangswelt geholt und ebenfalls
+  abgerechnet. Der Inventar-Tresor liegt in `plugins/BuildContest/inventory-vault.yml` und übersteht
+  Serverneustarts.
 
 ## Persistenz
 

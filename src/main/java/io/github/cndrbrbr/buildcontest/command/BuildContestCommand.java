@@ -189,9 +189,10 @@ public final class BuildContestCommand implements CommandExecutor, TabCompleter 
         }
         Location entrySpawn = worlds.get(0).getSpawnLocation();
         for (Player player : new ArrayList<>(buildWorld.getPlayers())) {
+            // Inventar-Rueckgabe passiert im Weltwechsel-Listener
+            // (PlayerConnectionListener#onWorldChange).
             player.teleport(entrySpawn);
             player.setGameMode(GameMode.ADVENTURE);
-            inventoryVaultManager.restoreIfPresent(player);
         }
     }
 

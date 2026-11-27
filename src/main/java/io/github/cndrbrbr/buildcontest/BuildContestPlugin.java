@@ -59,7 +59,7 @@ public final class BuildContestPlugin extends JavaPlugin {
         worldManager.ensureLoaded();
         dataStore = new DataStore(this, groupManager, plotManager, scoreManager, gameStateManager);
         automodeManager = new AutomodeManager(this, mainConfig, groupManager, gameStateManager);
-        inventoryVaultManager = new InventoryVaultManager();
+        inventoryVaultManager = new InventoryVaultManager(getDataFolder(), getLogger());
         entryTeleportManager = new EntryTeleportManager(gameStateManager, groupManager, plotManager,
                 inventoryVaultManager);
 
@@ -77,7 +77,7 @@ public final class BuildContestPlugin extends JavaPlugin {
                 new ProtectionListener(plotManager, groupManager), this);
         getServer().getPluginManager().registerEvents(
                 new PlayerConnectionListener(mainConfig, groupManager, scoreboardManager, entryTeleportManager,
-                        gameStateManager), this);
+                        gameStateManager, inventoryVaultManager), this);
         getServer().getPluginManager().registerEvents(automodeManager, this);
         getServer().getPluginManager().registerEvents(voteManager, this);
         getServer().getPluginManager().registerEvents(

@@ -53,7 +53,8 @@ Top 30 der Spieler, die in Contests die meisten Blöcke gesetzt haben (`/bc top`
 - Euer **mitgebrachtes Inventar wird beim Eintritt gesichert und geleert** – ihr startet also
   immer mit leeren Taschen, fair für alle. Wenn ihr den Contest wieder verlasst (z. B. nach
   `/bc end`), bekommt ihr dieses alte Inventar zurück – was ihr im Contest gesammelt/gebaut
-  getragen habt, bleibt dort zurück.
+  getragen habt, bleibt dort zurück. Das gilt auch, wenn ihr bei Spielende offline wart: beim
+  nächsten Einloggen landet ihr in der Eingangswelt, ohne Contest-Items.
 - **Stirbt** ihr während des Contests, respawnt ihr normal (Minecraft-Standardverhalten) – euer
   Inventar fällt zu Boden wie üblich, eure Gruppe/Punkte sind davon nicht betroffen. Ohne eigenes
   Bett respawnt ihr neben dem Beacon eures Teams; schlaft ihr in einem Bett (z. B. auf eurem

@@ -192,8 +192,10 @@ contest runs and is not paused; stored in `placed-blocks.yml`, refreshed every m
 - On **first entry** into a contest the player's inventory is saved and cleared, so everybody
   starts with an empty inventory. On **return** to the lobby world (e.g. after `/bc end`) the
   saved inventory is restored; items collected during the contest are lost (replaced, not
-  merged). Like the automatic mode waiting state, this inventory vault is **not** persisted
-  across a server restart.
+  merged). This applies to **every** way of leaving the contest world (return teleport, respawn,
+  teleport). Players who were offline when the contest ended, or rejoin after a new contest started,
+  are moved to the lobby world on join and handled the same way. The vault is stored in
+  `plugins/BuildContest/inventory-vault.yml` and survives server restarts.
 
 ## Persistence
 

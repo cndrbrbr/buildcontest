@@ -64,7 +64,9 @@ the remaining time is shown as a bar at the top of the screen, with warnings at 
   commands: you get around on foot, by boat, horse, minecart etc., just normal survival gameplay.
 - Your **inventory is saved and emptied when you enter the contest**, so everybody starts with
   empty pockets. When you leave the contest again (e.g. after `/bc end`), you get your old
-  inventory back. Everything you collected during the contest stays behind.
+  inventory back. Everything you collected during the contest stays behind - also if you were
+  offline when the contest ended: on your next login you are back in the lobby world without
+  contest items.
 - If you **die** during the contest, your items drop as usual, but your team and points are not
   affected. Without your own bed you respawn next to your team's beacon. If you sleep in a bed
   (e.g. on your plot), you respawn there.
